@@ -1,0 +1,20 @@
+# Build output (recreated by `pros make`)
+bin/
+.d/
+*.o
+*.obj
+*.bin
+*.elf
+temp.log
+temp.errors
+
+# Editor and code-completion files (machine-specific)
+.vscode/
+.cache/
+compile_commands.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Do NOT ignore firmware/*.a: PROS needs those libraries to build
