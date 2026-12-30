@@ -15,10 +15,10 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-19, -20},  // Left Chassis Ports (negative port will reverse it!)
-    {11, 12},  // Right Chassis Ports (negative port will reverse it!)
+    {-18, 19, -20},  // Left Chassis Ports (negative port will reverse it!)
+    {11, 12, -13},  // Right Chassis Ports (negative port will reverse it!)
 
-    14,      // IMU Port
+    1,      // IMU Port
     3.25,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450.0);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -33,13 +33,13 @@ ez::Drive chassis(
 rd::Selector selector("Autonomous", {
   {"tuning", drive_example},
   {"turning", turn_example}, // comment out for matches
-  {"Recf Right", RECF_Right},
-  {"Recf Right Quick", RECF_Right_Quick},
-  {"Recf Left", RECF_Left},
-  {"Recf Skills", RECF_Skills},
-  {"VEX Left", VEX_Left},
-  {"VEX Right", VEX_Right},
-  {"Test Claw", testClaw}
+  // {"Recf Right", RECF_Right},
+  // {"Recf Right Quick", RECF_Right_Quick},
+  // {"Recf Left", RECF_Left},
+  // {"Recf Skills", RECF_Skills},
+  // {"VEX Left", VEX_Left},
+  // {"VEX Right", VEX_Right},
+  // {"Test Claw", testClaw}
 });
 
 rd::Selector color("Color", {{"red", set_red}, {"blue", set_blue}});
@@ -97,9 +97,9 @@ void initialize() {
   });*/
   
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-  claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  clawFlexWheels.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  clawOpener.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  // claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  // clawFlexWheels.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  // clawOpener.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // Initialize chassis and auton selector  chassis.drive_imu_calibrate(false);
   chassis.drive_imu_calibrate(false);  // Calibrate the IMU
@@ -287,8 +287,8 @@ void opcontrol() {
     if (!pros::competition::is_connected()) {
       master.print(2, 0, "%s", display);
     }
-    // chassis.opcontrol_tank();  // Tank control
-    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    chassis.opcontrol_tank();  // Tank control
+    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
@@ -304,21 +304,21 @@ void opcontrol() {
       lift.brake();
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      clawFlexWheels.move(90);
-      clawOpener.move(-127);
-    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      clawOpener.move(127);
-      clawFlexWheels.brake();
-    } else {
-      claw.brake();
-    }
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle.move(127);
-    }
-    else {
-      toggle.brake();
-    }
+    // if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+    //   clawFlexWheels.move(90);
+    //   clawOpener.move(-127);
+    // } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+    //   clawOpener.move(127);
+    //   clawFlexWheels.brake();
+    // } else {
+    //   claw.brake();
+    // }
+    // if (master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
+    //   toggle.move(127);
+    // }
+    // else {
+    //   toggle.brake();
+    // }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }

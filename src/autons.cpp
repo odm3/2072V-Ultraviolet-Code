@@ -401,408 +401,408 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . .
 
-void RECF_Right() {
-  lift.set_zero_position_all(-20);
-  // Preload
-  lift.move_absolute(250, 96);
-  chassis.pid_drive_set(27_in, 70);
-  // clawFlexWheels.move(10);
-  chassis.pid_wait();
-  chassis.pid_drive_set(-3_in, 50);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  pros::delay(300);
-  clawOpener.move(127);
-  pros::delay(300);
-  // Cup
-  chassis.pid_drive_set(-7_in, 70);
-  chassis.pid_wait();
-  chassis.drive_imu_reset(25);
-  chassis.pid_turn_set(180_deg, 90, ez::left_turn);
-  chassis.pid_wait();
-  chassis.pid_drive_set(23_in, 90);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, 70);
-  chassis.pid_wait();
-  clawFlexWheels.move(127);
-  lift.move_absolute(0, 127);
-  chassis.pid_drive_set(7.5_in, 70);
-  chassis.pid_wait();
-  pros::delay(50);
-  lift.move_absolute(300, 64);
-  clawFlexWheels.move(96);
-  chassis.pid_drive_set(-14.25_in, 55);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-0_deg, 70);
-  chassis.pid_wait();
-  claw.brake();
-  lift.move_absolute(700, 127);
-  chassis.pid_drive_set(30_in, 70);
-  chassis.pid_wait();
-  lift.move_absolute(0, 80);
-  pros::delay(500);
-  clawOpener.move(127);
-  pros::delay(100);
-  claw.brake();
-  pros::delay(50);
-  chassis.pid_drive_set(-2_in, 70);
-  // Toggle
-}
+// void RECF_Right() {
+//   lift.set_zero_position_all(-20);
+//   // Preload
+//   lift.move_absolute(250, 96);
+//   chassis.pid_drive_set(27_in, 70);
+//   // clawFlexWheels.move(10);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(-3_in, 50);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, -127);
+//   pros::delay(300);
+//   clawOpener.move(127);
+//   pros::delay(300);
+//   // Cup
+//   chassis.pid_drive_set(-7_in, 70);
+//   chassis.pid_wait();
+//   chassis.drive_imu_reset(25);
+//   chassis.pid_turn_set(180_deg, 90, ez::left_turn);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(23_in, 90);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-90_deg, 70);
+//   chassis.pid_wait();
+//   clawFlexWheels.move(127);
+//   lift.move_absolute(0, 127);
+//   chassis.pid_drive_set(7.5_in, 70);
+//   chassis.pid_wait();
+//   pros::delay(50);
+//   lift.move_absolute(300, 64);
+//   clawFlexWheels.move(96);
+//   chassis.pid_drive_set(-14.25_in, 55);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-0_deg, 70);
+//   chassis.pid_wait();
+//   claw.brake();
+//   lift.move_absolute(700, 127);
+//   chassis.pid_drive_set(30_in, 70);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, 80);
+//   pros::delay(500);
+//   clawOpener.move(127);
+//   pros::delay(100);
+//   claw.brake();
+//   pros::delay(50);
+//   chassis.pid_drive_set(-2_in, 70);
+//   // Toggle
+// }
 
-void RECF_Right_Quick() {
-  lift.set_zero_position_all(-20);
-  // Preload
-  lift.move_absolute(250, 96);
-  chassis.pid_drive_set(27_in, 90);
-  // clawFlexWheels.move(10);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  pros::delay(300);
-  clawOpener.move(127);
-  pros::delay(100);
-  // Cup
-  chassis.pid_drive_set(-10_in, 127);
-  chassis.pid_wait();
-  chassis.drive_imu_reset(25);
-  chassis.pid_turn_set(180_deg, 127, ez::left_turn);
-  chassis.pid_wait();
-  chassis.pid_drive_set(20_in, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_turn_set(-90_deg, 127);
-  chassis.pid_wait();
-  clawFlexWheels.move(127);
-  lift.move_absolute(0, 127);
-  chassis.pid_drive_set(7.5_in, 70);
-  chassis.pid_wait();
-  pros::delay(50);
-  lift.move_absolute(300, 64);
-  clawFlexWheels.move(96);
-  chassis.pid_drive_set(-7_in, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_turn_set(-0_deg, 127);
-  chassis.pid_wait();
-  claw.brake();
-  lift.move_absolute(700, 127);
-  chassis.pid_drive_set(30_in, 127);
-  chassis.pid_wait_until(25_in);
-  int max_speed = chassis.pid_speed_max_get();
-  chassis.pid_speed_max_set(50);
-  chassis.pid_wait();
-  chassis.pid_speed_max_set(max_speed);
-  lift.move_absolute(0, 80);
-  pros::delay(400);
-  clawOpener.move(127);
-  pros::delay(50);
-  claw.brake();
-  chassis.pid_drive_set(-2_in, 127);
-  // Toggle
-}
+// void RECF_Right_Quick() {
+//   lift.set_zero_position_all(-20);
+//   // Preload
+//   lift.move_absolute(250, 96);
+//   chassis.pid_drive_set(27_in, 90);
+//   // clawFlexWheels.move(10);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, -127);
+//   pros::delay(300);
+//   clawOpener.move(127);
+//   pros::delay(100);
+//   // Cup
+//   chassis.pid_drive_set(-10_in, 127);
+//   chassis.pid_wait();
+//   chassis.drive_imu_reset(25);
+//   chassis.pid_turn_set(180_deg, 127, ez::left_turn);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(20_in, 127);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_turn_set(-90_deg, 127);
+//   chassis.pid_wait();
+//   clawFlexWheels.move(127);
+//   lift.move_absolute(0, 127);
+//   chassis.pid_drive_set(7.5_in, 70);
+//   chassis.pid_wait();
+//   pros::delay(50);
+//   lift.move_absolute(300, 64);
+//   clawFlexWheels.move(96);
+//   chassis.pid_drive_set(-7_in, 127);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_turn_set(-0_deg, 127);
+//   chassis.pid_wait();
+//   claw.brake();
+//   lift.move_absolute(700, 127);
+//   chassis.pid_drive_set(30_in, 127);
+//   chassis.pid_wait_until(25_in);
+//   int max_speed = chassis.pid_speed_max_get();
+//   chassis.pid_speed_max_set(50);
+//   chassis.pid_wait();
+//   chassis.pid_speed_max_set(max_speed);
+//   lift.move_absolute(0, 80);
+//   pros::delay(400);
+//   clawOpener.move(127);
+//   pros::delay(50);
+//   claw.brake();
+//   chassis.pid_drive_set(-2_in, 127);
+//   // Toggle
+// }
 
-void RECF_Left() {
-  lift.set_zero_position_all(-20);
-  // Preload
-  lift.move_absolute(250, 96);
-  chassis.pid_drive_set(27_in, 70);
-  // clawFlexWheels.move(10);
-  chassis.pid_wait();
-  chassis.pid_drive_set(-3_in, 50);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  pros::delay(300);
-  clawOpener.move(127);
-  pros::delay(300);
-  // Cup
-  chassis.pid_drive_set(-7_in, 70);
-  chassis.pid_wait();
-  chassis.drive_imu_reset(-25);
-  chassis.pid_turn_set(180_deg, 90, ez::left_turn);
-  chassis.pid_wait();
-  chassis.pid_drive_set(23_in, 90);
-  chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, 70);
-  chassis.pid_wait();
-  clawFlexWheels.move(127);
-  lift.move_absolute(0, 127);
-  chassis.pid_drive_set(5_in, 70);
-  chassis.pid_wait();
-  pros::delay(50);
-  // clawFlexWheels.move(96);
-  chassis.pid_drive_set(-11.75_in, 55);
-  chassis.pid_wait_until(0.5_in);
-  lift.move_absolute(300, 64);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-0_deg, 70);
-  chassis.pid_wait();
-  claw.brake();
-  lift.move_absolute(700, 127);
-  chassis.pid_drive_set(30_in, 70);
-  chassis.pid_wait();
-  lift.move_absolute(0, 80);
-  pros::delay(500);
-  clawOpener.move(127);
-  pros::delay(100);
-  claw.brake();
-  pros::delay(50);
-  chassis.pid_drive_set(-2_in, 70);
-  // Toggle
-}
+// void RECF_Left() {
+//   lift.set_zero_position_all(-20);
+//   // Preload
+//   lift.move_absolute(250, 96);
+//   chassis.pid_drive_set(27_in, 70);
+//   // clawFlexWheels.move(10);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(-3_in, 50);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, -127);
+//   pros::delay(300);
+//   clawOpener.move(127);
+//   pros::delay(300);
+//   // Cup
+//   chassis.pid_drive_set(-7_in, 70);
+//   chassis.pid_wait();
+//   chassis.drive_imu_reset(-25);
+//   chassis.pid_turn_set(180_deg, 90, ez::left_turn);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(23_in, 90);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(90_deg, 70);
+//   chassis.pid_wait();
+//   clawFlexWheels.move(127);
+//   lift.move_absolute(0, 127);
+//   chassis.pid_drive_set(5_in, 70);
+//   chassis.pid_wait();
+//   pros::delay(50);
+//   // clawFlexWheels.move(96);
+//   chassis.pid_drive_set(-11.75_in, 55);
+//   chassis.pid_wait_until(0.5_in);
+//   lift.move_absolute(300, 64);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-0_deg, 70);
+//   chassis.pid_wait();
+//   claw.brake();
+//   lift.move_absolute(700, 127);
+//   chassis.pid_drive_set(30_in, 70);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, 80);
+//   pros::delay(500);
+//   clawOpener.move(127);
+//   pros::delay(100);
+//   claw.brake();
+//   pros::delay(50);
+//   chassis.pid_drive_set(-2_in, 70);
+//   // Toggle
+// }
 
-void RECF_Skills() {
-  double startTime = pros::micros();
-  // Preload
-  clawFlexWheels.move(10);
-  lift.move_absolute(250, 127);
-  pros::delay(200);
-  chassis.pid_drive_set(26_in, 50);
-  chassis.pid_wait();
-  chassis.pid_drive_set(-1_in, 50);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  pros::delay(300);
-  clawOpener.move(127);
-  pros::delay(300);
-  // move back to loader
-  chassis.pid_drive_set(-8_in, 70);
-  chassis.pid_wait();
-  chassis.drive_imu_reset(19);
-  chassis.pid_turn_set(-180_deg, 70);
-  chassis.pid_wait();
-  chassis.pid_drive_set(18_in, 70);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-105_deg, 70);
-  chassis.pid_wait();
-}
-void driveFor(double distance, int speed) {
-  chassis.pid_drive_set(distance, speed);
-  chassis.pid_wait_quick_chain();
-}
-void turnTo(double angle, int speed) {
-  chassis.pid_turn_set(angle, speed);
-  chassis.pid_wait_quick_chain();
-}
-void openClaw() {
-  clawOpener.move_absolute(100, 127);
-  pros::delay(100);
-}
-void closeClaw() {
-  clawOpener.move_absolute(-150, -127);
-  pros::delay(100);
-}
-void testClaw(){
-  openClaw();
-  pros::delay(1000);
-  closeClaw();
-  pros::delay(1000);
-}
-void VEX_Left() {
-  /*
-  * Autonomous Program for VEX that starts in the left quadrant (relative to wherever the driver is standing)
-  * Starting Position: At the intersection of the 4 tiles in between the 2 goals 
-                        should be colinear with the 2 goals, and said line should be perpendicular to the one with the middle goal
-  * Should place starting preload and 2 prestacked cups, as well as the toggle
-  * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
-  */
-  closeClaw();
-  lift.move_absolute(340, 127);
-  pros::delay(300);
-  toggle.move(127);
-  pros::delay(750);
-  toggle.brake();
-  lift.move_absolute(400, 127);
-  pros::delay(300);
-  driveFor(5, 127);
-  chassis.pid_swing_set(ez::LEFT_SWING, 90, 90);
-  chassis.pid_wait();
-  pros::delay(10);
-  driveFor(14, 70);
-  turnTo(97, 70);
-  //driveFor(-1, 70);
-  lift.move_absolute(-200, -127);
-  pros::delay(700);
-  openClaw();
-  pros::delay(100);
-  driveFor(-10, 127);
-  closeClaw();
-  clawFlexWheels.move(127);
-  turnTo(125, 70);
-  driveFor(20, 80);
-  chassis.pid_swing_set(ez::LEFT_SWING, 180, 70);
-  chassis.pid_wait_quick_chain();
-  turnTo(23, -90);
-  lift.move_absolute(600, 127);
-  pros::delay(300);
-  driveFor(10, 80);
-  lift.move_absolute(-200, -127);
-  pros::delay(500);
-  openClaw();
-  driveFor(-5, 127);
-  turnTo(90, 70);
-  openClaw();
-  chassis.pid_swing_set(ez::RIGHT_SWING, 43, 70, 40);
-  chassis.pid_wait();
-  chassis.pid_drive_set(5_in, 100);
-  chassis.pid_wait_until(3);
-  closeClaw();
-  clawFlexWheels.move(127);
-}
-void VEX_Right() {
-  /*
-  * Autonomous Program for VEX that starts in the right quadrant (relative to wherever the driver is standing)
-  * Starting Position: At the intersection of the 4 tiles in between the 2 goals 
-                        should be colinear with the 2 goals, and said line should be perpendicular to the one with the middle goal
-  * Should place starting preload and 2 prestacked cups, as well as the toggle
-  * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
-  */
- closeClaw();
-  lift.move_absolute(340, 127);
-  pros::delay(300);
-  toggle.move(127);
-  pros::delay(750);
-  toggle.brake();
-  lift.move_absolute(400, 127);
-  pros::delay(300);
-  driveFor(5, 127);
-  chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
-  chassis.pid_wait();
-  pros::delay(10);
-  driveFor(15, 70);
-  turnTo(266, 70);
-  lift.move_absolute(-200, -127);
-  pros::delay(700);
-  openClaw();
-  pros::delay(300);
-  clawFlexWheels.move(127);
-  /*turnTo(240, 70);
-  driveFor(18, 80);
-  chassis.pid_swing_set(ez::RIGHT_SWING, 180, 70);
-  chassis.pid_wait_quick_chain();
-  turnTo(337, -90);
-  lift.move_absolute(600, 127);
-  pros::delay(300);
-  driveFor(10, 80);
-  lift.move_absolute(0, -127);
-  pros::delay(500);
-  openClaw();*/
-  // preload
-  /*clawOpener.move(-127);
-  lift.move_absolute(250, 127);
-  pros::delay(10);
-  chassis.pid_drive_set(24_in, 100);
-  chassis.pid_wait();
-  lift.move_absolute(0, -127);
-  clawOpener.move(127);
-  pros::delay(150);
-  claw.brake();
+// void RECF_Skills() {
+//   double startTime = pros::micros();
+//   // Preload
+//   clawFlexWheels.move(10);
+//   lift.move_absolute(250, 127);
+//   pros::delay(200);
+//   chassis.pid_drive_set(26_in, 50);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(-1_in, 50);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, -127);
+//   pros::delay(300);
+//   clawOpener.move(127);
+//   pros::delay(300);
+//   // move back to loader
+//   chassis.pid_drive_set(-8_in, 70);
+//   chassis.pid_wait();
+//   chassis.drive_imu_reset(19);
+//   chassis.pid_turn_set(-180_deg, 70);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(18_in, 70);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-105_deg, 70);
+//   chassis.pid_wait();
+// }
+// void driveFor(double distance, int speed) {
+//   chassis.pid_drive_set(distance, speed);
+//   chassis.pid_wait_quick_chain();
+// }
+// void turnTo(double angle, int speed) {
+//   chassis.pid_turn_set(angle, speed);
+//   chassis.pid_wait_quick_chain();
+// }
+// void openClaw() {
+//   clawOpener.move_absolute(100, 127);
+//   pros::delay(100);
+// }
+// void closeClaw() {
+//   clawOpener.move_absolute(-150, -127);
+//   pros::delay(100);
+// }
+// void testClaw(){
+//   openClaw();
+//   pros::delay(1000);
+//   closeClaw();
+//   pros::delay(1000);
+// }
+// void VEX_Left() {
+//   /*
+//   * Autonomous Program for VEX that starts in the left quadrant (relative to wherever the driver is standing)
+//   * Starting Position: At the intersection of the 4 tiles in between the 2 goals 
+//                         should be colinear with the 2 goals, and said line should be perpendicular to the one with the middle goal
+//   * Should place starting preload and 2 prestacked cups, as well as the toggle
+//   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
+//   */
+//   closeClaw();
+//   lift.move_absolute(340, 127);
+//   pros::delay(300);
+//   toggle.move(127);
+//   pros::delay(750);
+//   toggle.brake();
+//   lift.move_absolute(400, 127);
+//   pros::delay(300);
+//   driveFor(5, 127);
+//   chassis.pid_swing_set(ez::LEFT_SWING, 90, 90);
+//   chassis.pid_wait();
+//   pros::delay(10);
+//   driveFor(14, 70);
+//   turnTo(97, 70);
+//   //driveFor(-1, 70);
+//   lift.move_absolute(-200, -127);
+//   pros::delay(700);
+//   openClaw();
+//   pros::delay(100);
+//   driveFor(-10, 127);
+//   closeClaw();
+//   clawFlexWheels.move(127);
+//   turnTo(125, 70);
+//   driveFor(20, 80);
+//   chassis.pid_swing_set(ez::LEFT_SWING, 180, 70);
+//   chassis.pid_wait_quick_chain();
+//   turnTo(23, -90);
+//   lift.move_absolute(600, 127);
+//   pros::delay(300);
+//   driveFor(10, 80);
+//   lift.move_absolute(-200, -127);
+//   pros::delay(500);
+//   openClaw();
+//   driveFor(-5, 127);
+//   turnTo(90, 70);
+//   openClaw();
+//   chassis.pid_swing_set(ez::RIGHT_SWING, 43, 70, 40);
+//   chassis.pid_wait();
+//   chassis.pid_drive_set(5_in, 100);
+//   chassis.pid_wait_until(3);
+//   closeClaw();
+//   clawFlexWheels.move(127);
+// }
+// void VEX_Right() {
+//   /*
+//   * Autonomous Program for VEX that starts in the right quadrant (relative to wherever the driver is standing)
+//   * Starting Position: At the intersection of the 4 tiles in between the 2 goals 
+//                         should be colinear with the 2 goals, and said line should be perpendicular to the one with the middle goal
+//   * Should place starting preload and 2 prestacked cups, as well as the toggle
+//   * Maximum of 40 points if preload goes in yellow side up, and 35 if alliance color up
+//   */
+//  closeClaw();
+//   lift.move_absolute(340, 127);
+//   pros::delay(300);
+//   toggle.move(127);
+//   pros::delay(750);
+//   toggle.brake();
+//   lift.move_absolute(400, 127);
+//   pros::delay(300);
+//   driveFor(5, 127);
+//   chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90);
+//   chassis.pid_wait();
+//   pros::delay(10);
+//   driveFor(15, 70);
+//   turnTo(266, 70);
+//   lift.move_absolute(-200, -127);
+//   pros::delay(700);
+//   openClaw();
+//   pros::delay(300);
+//   clawFlexWheels.move(127);
+//   /*turnTo(240, 70);
+//   driveFor(18, 80);
+//   chassis.pid_swing_set(ez::RIGHT_SWING, 180, 70);
+//   chassis.pid_wait_quick_chain();
+//   turnTo(337, -90);
+//   lift.move_absolute(600, 127);
+//   pros::delay(300);
+//   driveFor(10, 80);
+//   lift.move_absolute(0, -127);
+//   pros::delay(500);
+//   openClaw();*/
+//   // preload
+//   /*clawOpener.move(-127);
+//   lift.move_absolute(250, 127);
+//   pros::delay(10);
+//   chassis.pid_drive_set(24_in, 100);
+//   chassis.pid_wait();
+//   lift.move_absolute(0, -127);
+//   clawOpener.move(127);
+//   pros::delay(150);
+//   claw.brake();
 
-  // toggle
-  chassis.pid_drive_set(-24_in, 100);
-  chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(-24_in,100);
-  toggle.move(127);
-  chassis.pid_wait();
-  while ( currToggleColor(toggleColor.get_rgb()) != (int) isRed) {pros::delay(1);}
-  toggle.brake();
+//   // toggle
+//   chassis.pid_drive_set(-24_in, 100);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(90_deg, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(-24_in,100);
+//   toggle.move(127);
+//   chassis.pid_wait();
+//   while ( currToggleColor(toggleColor.get_rgb()) != (int) isRed) {pros::delay(1);}
+//   toggle.brake();
 
-  // pin cup stack 1
-  chassis.pid_drive_set(12_in, 100);
-  chassis.pid_wait();
-  chassis.pid_turn_set(0_deg, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(24_in, 100);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, 100);
-  clawOpener.move(127);
-  clawFlexWheels.move(127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(12_in, 100);
-  chassis.pid_wait();
-  lift.move_absolute(580, 100);
-  chassis.pid_drive_set(-12_in, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_turn_set(90_deg, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(12_in, 100);
-  chassis.pid_wait();
-  clawFlexWheels.brake();
-  lift.move_absolute(0, -127);
-  pros::delay(50);
-  clawOpener.move(-127);
-  pros::delay(100);
-  clawOpener.brake();
+//   // pin cup stack 1
+//   chassis.pid_drive_set(12_in, 100);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(0_deg, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(24_in, 100);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-90_deg, 100);
+//   clawOpener.move(127);
+//   clawFlexWheels.move(127);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(12_in, 100);
+//   chassis.pid_wait();
+//   lift.move_absolute(580, 100);
+//   chassis.pid_drive_set(-12_in, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_turn_set(90_deg, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(12_in, 100);
+//   chassis.pid_wait();
+//   clawFlexWheels.brake();
+//   lift.move_absolute(0, -127);
+//   pros::delay(50);
+//   clawOpener.move(-127);
+//   pros::delay(100);
+//   clawOpener.brake();
 
-  // pin cup stack 2
-  chassis.pid_drive_set(-12_in, 100);
-  chassis.pid_wait();
-  chassis.pid_turn_set(180_deg, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(48_in, 100);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, 100);
-  clawOpener.move(127);
-  clawFlexWheels.move(127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(12_in, 100);
-  chassis.pid_wait();
-  lift.move_absolute(900, 100);
-  chassis.pid_drive_set(-12_in, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_turn_set(90_deg, 100);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(12_in, 100);
-  chassis.pid_wait();
-  clawFlexWheels.brake();
-  lift.move_absolute(0, -127);
-  pros::delay(50);
-  clawOpener.move(-127);
-  pros::delay(100);
-  clawOpener.brake();
-*/
-}
+//   // pin cup stack 2
+//   chassis.pid_drive_set(-12_in, 100);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(180_deg, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(48_in, 100);
+//   chassis.pid_wait();
+//   chassis.pid_turn_set(-90_deg, 100);
+//   clawOpener.move(127);
+//   clawFlexWheels.move(127);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(12_in, 100);
+//   chassis.pid_wait();
+//   lift.move_absolute(900, 100);
+//   chassis.pid_drive_set(-12_in, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_turn_set(90_deg, 100);
+//   chassis.pid_wait_quick_chain();
+//   chassis.pid_drive_set(12_in, 100);
+//   chassis.pid_wait();
+//   clawFlexWheels.brake();
+//   lift.move_absolute(0, -127);
+//   pros::delay(50);
+//   clawOpener.move(-127);
+//   pros::delay(100);
+//   clawOpener.brake();
+// */
+// }
 
-// helper functions
-int currToggleColor(pros::c::optical_rgb_s_t input) {
-  int red[3] = {213, 22, 57};
-  int blue[3] = {52, 164, 210};
-  int yellow[3] = {224, 215, 86};
-  double rgb[3] = {input.red, input.green, input.blue};
-  double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
-  double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
-  double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
-  double minVal = min({redDist, blueDist, yellowDist});
-  if (minVal == blueDist) {return 0;}
-  if (minVal == redDist) {return 1;}
-  return 2;
-}
+// // helper functions
+// int currToggleColor(pros::c::optical_rgb_s_t input) {
+//   int red[3] = {213, 22, 57};
+//   int blue[3] = {52, 164, 210};
+//   int yellow[3] = {224, 215, 86};
+//   double rgb[3] = {input.red, input.green, input.blue};
+//   double redDist = sqrt(pow(red[0] - rgb[0], 2) + pow(red[1] - rgb[1], 2) + pow(red[2] - rgb[2], 2));
+//   double blueDist = sqrt(pow(blue[0] - rgb[0], 2) + pow(blue[1] - rgb[1], 2) + pow(blue[2] - rgb[2], 2));
+//   double yellowDist = sqrt(pow(yellow[0] - rgb[0], 2) + pow(yellow[1] - rgb[1], 2) + pow(yellow[2] - rgb[2], 2));
+//   double minVal = min({redDist, blueDist, yellowDist});
+//   if (minVal == blueDist) {return 0;}
+//   if (minVal == redDist) {return 1;}
+//   return 2;
+// }
 
-double heightToAngle(double height) {
-  // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
-  // where theta1 is the topmost angle the first bar makes with the connector
-  // and theta2 is the topmost angle the second bar makes with the connector
-  // such that theta = theta1 = theta2 - angleOffset
-  // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta) + lenBarTwo*cos(theta + angleOffset)
-  // using sum of 2 cosines laws
-  // lenBarOne*cos(theta) + lenBarTwo*cos(theta+angleOffset) = sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset))*cos(theta + atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))))
-  // solving for theta gives us:
-  // theta = acos((height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset)/(sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset)))) 
-  //          - atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))
-  // using this we can then convert theta1 into motor units using the gear ratio
-  // for our robot:
-  //     heightFloor2FirstBar = 13.5 in
-  //     lenBarOne = 10 in
-  //     distBarOne2BarTwo = 7 in
-  //     lenBarTwo = 13 in
-  //     heightOffset = ???
-  // angleOffset is 3 teeth on 84 tooth gears, so 1/28 of a full rotation
-  // in radians this is pi/14 radians
-  // therefore
-  //    angleOffset = pi/14
-  // with a gear ratio of 7:1, this means theta must be multiplied by 7 to get the angle the small gear must move
-  // then multiply by the motor's ticks/revolution (900) to get the encoder units
-  // this can be simplified into the formula seen in the return statement, directly relating height to motorMovement
-  return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
-}
+// double heightToAngle(double height) {
+//   // heightFloor2FirstBar + lenBarOne*cos(theta1) + distBarOne2BarTwo + lenBarTwo*cos(theta2) + heightOffset = height
+//   // where theta1 is the topmost angle the first bar makes with the connector
+//   // and theta2 is the topmost angle the second bar makes with the connector
+//   // such that theta = theta1 = theta2 - angleOffset
+//   // therefore height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset = lenBarOne*cos(theta) + lenBarTwo*cos(theta + angleOffset)
+//   // using sum of 2 cosines laws
+//   // lenBarOne*cos(theta) + lenBarTwo*cos(theta+angleOffset) = sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset))*cos(theta + atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))))
+//   // solving for theta gives us:
+//   // theta = acos((height - heightFloor2FirstBar - distBarOne2BarTwo - heightOffset)/(sqrt(lenBarOne^2 + lenBarTwo^2 + 2*lenBarOne*lenBarTwo*cos(angleOffset)))) 
+//   //          - atan((lenBarTwo*sin(angleOffset)/(lenBarTwo*cos(angleOffset)+lenBarOne))
+//   // using this we can then convert theta1 into motor units using the gear ratio
+//   // for our robot:
+//   //     heightFloor2FirstBar = 13.5 in
+//   //     lenBarOne = 10 in
+//   //     distBarOne2BarTwo = 7 in
+//   //     lenBarTwo = 13 in
+//   //     heightOffset = ???
+//   // angleOffset is 3 teeth on 84 tooth gears, so 1/28 of a full rotation
+//   // in radians this is pi/14 radians
+//   // therefore
+//   //    angleOffset = pi/14
+//   // with a gear ratio of 7:1, this means theta must be multiplied by 7 to get the angle the small gear must move
+//   // then multiply by the motor's ticks/revolution (900) to get the encoder units
+//   // this can be simplified into the formula seen in the return statement, directly relating height to motorMovement
+//   return 6300*(acos((height - 20.5)/(sqrt(269 + 260*cos(numbers::pi/14)))) - atan((13*sin(numbers::pi/14))/(13*cos(numbers::pi/14) + 10)));
+// }
 
 void set_red() {isRed = true;}
 void set_blue() {isRed = false;}
